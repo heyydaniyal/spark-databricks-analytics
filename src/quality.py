@@ -97,15 +97,19 @@ def quality_report(
     if "__corrupt" in stats:
         add("malformed_rows", CORRUPT_COL, stats["__corrupt"], 0, _status(stats["__corrupt"] == 0))
 
-    # Missing values: NULL, blank strings, NaN (NaN is not NULL in Spark)
+# Missing values: NULL, blank strings and NaN
     for c in data_cols:
-        add("nulls", c, stats[f"null__{c}"], 0, _status(stats[f"null__{c}"] == 0, "WARN"))
+        add(
+        "nulls", c, stats[f"null__{c}"], 0,
+        _status(stats[f"null__{c}"] == 0))
+
         if f"blank__{c}" in stats:
             n = stats[f"blank__{c}"] or 0
-            add("blank_strings", c, n, 0, _status(n == 0, "WARN"))
+            add("blank_strings", c, n, 0, _status(n == 0))
+
         if f"nan__{c}" in stats:
             n = stats[f"nan__{c}"] or 0
-            add("nan_values", c, n, 0, _status(n == 0, "WARN"))
+            add("nan_values", c, n, 0, _status(n == 0))
 
     # Ranges (observed min..max reported alongside the violation count)
     for c, (lo, hi) in ranges.items():
