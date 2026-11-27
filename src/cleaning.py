@@ -2,7 +2,7 @@
 
 Bronze is an untouched copy of the files. Silver is the cleaned version: only the columns we
 use, correct types, values parsed into a usable form. Every decision here comes from a finding
-in GX_01 and is logged in docs/decisions.md.
+in GX_01 and is explained in GX_02.
 
 Each function takes a bronze DataFrame and returns a silver DataFrame. Nothing is written here:
 the notebook decides where to save, so the same functions also work on new data (e.g. the

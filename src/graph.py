@@ -28,12 +28,12 @@ from pyspark.sql import functions as F
 from src.ml import KEY_COL
 
 # Look-alike rule: the 10 closest customers within a distance of 0.5 (on scaled inputs,
-# 0.5 = half a standard deviation). Chosen in GX_07 Step 4.
+# 0.5 = half a standard deviation). Introduced in GX_07 Step 3.
 LOOKALIKE_K = 10
 LOOKALIKE_MAX_DISTANCE = 0.5
 
 # LSH settings: bucket width and number of independent hash tables (more tables = fewer
-# missed neighbours, more work). Checked against an exact search in GX_07 Step 5.
+# missed neighbours, more work). Checked against an exact search in GX_07 Step 4.
 LSH_BUCKET_LENGTH = 1.0
 LSH_HASH_TABLES = 3
 

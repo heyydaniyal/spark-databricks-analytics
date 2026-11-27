@@ -2,7 +2,7 @@
 
 Defined once here so the bands shown on the slides are exactly the bands the model sees.
 Cut points are analytical choices (readable, roughly equal-width), not business thresholds;
-the reasoning is logged in docs/decisions.md.
+the reasoning is shown in GX_02 and GX_03.
 
 Labels start with a number so they sort in natural order in tables and charts.
 """

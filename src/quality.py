@@ -1,8 +1,7 @@
 """Reusable data-quality report.
 
 Phase 1 rule: we MEASURE problems, we do not fix them. Bronze stays a faithful copy of the
-source; what to do about each issue is decided in Phase 2 (silver) and logged in
-docs/decisions.md.
+source; what to do about each issue is decided and documented in Phase 2 (silver, GX_02).
 
 `quality_report` runs the same checks on any DataFrame and returns them as one tidy Spark
 DataFrame (one row per check), so results for several datasets can be stacked and saved
