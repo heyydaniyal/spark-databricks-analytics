@@ -17,12 +17,12 @@ Four things live here:
    or test customers.
 
 4. `churn_metrics`: the metrics of a churn prediction — AUC-PR and AUC-ROC, plus accuracy
-   and the precision / recall / F1 of the CHURN class at the default threshold (0.5). One
-   shared definition, so every phase that judges a model scores it the same way. It is
-   built from two smaller helpers that also work alone: `confusion_counts` (TP / FP / FN /
-   TN of any 0/1 decision column) and `churn_class_scores` (accuracy, precision, recall,
-   F1 from those counts) — e.g. for a model with no probability column, or a decision
-   made at a threshold other than 0.5.
+   and the precision / recall / F1 of the CHURN class, read from `decision_col` (Spark's
+   `prediction`, threshold 0.5, by default; any other 0/1 column — e.g. `contact`, a
+   decision made at the chosen threshold — can be passed instead). One shared definition,
+   so every phase that judges a model scores it the same way. It is built from two smaller
+   helpers that also work alone: `confusion_counts` (TP / FP / FN / TN of any 0/1 decision
+   column) and `churn_class_scores` (accuracy, precision, recall, F1 from those counts).
 """
 
 from typing import Dict, List, Sequence
@@ -147,13 +147,20 @@ def churn_class_scores(counts: Dict[str, int], digits: int = 4) -> Dict[str, flo
     }
 
 
-def churn_metrics(preds: DataFrame, label_col: str = LABEL_COL) -> Dict:
-    """All metrics of a churn prediction DataFrame (needs label, probability, prediction).
+def churn_metrics(
+    preds: DataFrame,
+    label_col: str = LABEL_COL,
+    decision_col: str = "prediction",
+    digits: int = 4,
+) -> Dict:
+    """All metrics of a churn prediction DataFrame (needs label, probability, decision).
 
     AUC-PR and AUC-ROC from Spark's evaluators; accuracy and precision / recall / F1 of
-    the CHURN class from the confusion matrix at Spark's default threshold (0.5). Churn is
-    rare (~20%), so accuracy alone would flatter any model — the churn-class numbers are
-    the honest ones, and sharing this definition keeps every phase's scores comparable.
+    the CHURN class from the confusion matrix of `decision_col` — Spark's `prediction`
+    (threshold 0.5) by default, or any other 0/1 column (e.g. `contact`, a decision made
+    at the chosen threshold). Churn is rare (~20%), so accuracy alone would flatter any
+    model — the churn-class numbers are the honest ones, and sharing this definition keeps
+    every phase's scores comparable.
     """
     auc_pr_eval = BinaryClassificationEvaluator(
         labelCol=label_col, rawPredictionCol="probability", metricName="areaUnderPR",
@@ -161,11 +168,11 @@ def churn_metrics(preds: DataFrame, label_col: str = LABEL_COL) -> Dict:
     auc_roc_eval = BinaryClassificationEvaluator(
         labelCol=label_col, rawPredictionCol="probability", metricName="areaUnderROC",
     )
-    counts = confusion_counts(preds, label_col=label_col)
+    counts = confusion_counts(preds, decision_col=decision_col, label_col=label_col)
     return {
-        "auc_pr": round(auc_pr_eval.evaluate(preds), 4),
-        "auc_roc": round(auc_roc_eval.evaluate(preds), 4),
-        **churn_class_scores(counts),
+        "auc_pr": round(auc_pr_eval.evaluate(preds), digits),
+        "auc_roc": round(auc_roc_eval.evaluate(preds), digits),
+        **churn_class_scores(counts, digits=digits),
         "confusion": counts,
     }
 
