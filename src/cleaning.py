@@ -14,9 +14,6 @@ from pyspark.sql import functions as F
 
 from src.schemas import CORRUPT_COL
 
-# 0/1 columns in the customer file (HasCrCard, IsActiveMember are inputs; Exited is the target)
-BINARY_COLS = ("HasCrCard", "IsActiveMember", "Exited")
-
 # Geolocation text looks like "34.0522 N, -74.006 W": number, hemisphere letter, comma, number, letter.
 GEO_PATTERN = r"^(-?[0-9.]+) ([NS]), (-?[0-9.]+) ([EW])$"
 

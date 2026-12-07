@@ -44,24 +44,6 @@ CHURN_SCHEMA = StructType([
     StructField(CORRUPT_COL, StringType()),
 ])
 
-# Original header -> bronze column name (order matches the file)
-TRANSACTIONS_COLUMNS = {
-    "Transaction ID": "transaction_id",
-    "Sender Account ID": "sender_account_id",
-    "Receiver Account ID": "receiver_account_id",
-    "Transaction Amount": "amount",
-    "Transaction Type": "transaction_type",
-    "Timestamp": "timestamp_raw",
-    "Transaction Status": "transaction_status",
-    "Fraud Flag": "fraud_flag",
-    "Geolocation (Latitude/Longitude)": "geolocation_raw",
-    "Device Used": "device_used",
-    "Network Slice ID": "network_slice_id",
-    "Latency (ms)": "latency_ms",
-    "Slice Bandwidth (Mbps)": "slice_bandwidth_mbps",
-    "PIN Code": "pin_code",
-}
-
 TRANSACTIONS_SCHEMA = StructType([
     StructField("transaction_id", StringType()),
     StructField("sender_account_id", StringType()),
