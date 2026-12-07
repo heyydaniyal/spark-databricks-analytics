@@ -107,7 +107,7 @@ All numbers come from the final executed notebooks.
 - The two datasets share no key, so transaction behaviour cannot inform churn prediction; the transaction analysis is standalone.
 - Both datasets are one-off snapshots: associations are not causes, and there is no time dimension against which to validate an offer.
 - The 0.35 threshold maximises churn F1, not the bank's economics — no retention costs were available. At this threshold roughly two in five contacted customers would have stayed anyway, and 41% of leavers are missed.
-- Gender is kept as a feature (removing it had no measurable effect on validation AUC-PR); per-group fairness metrics were not computed, so unequal treatment between groups cannot be ruled out.
+- The final model includes `Gender`. The results of an exploratory run without it were not retained. Performance across gender groups was not evaluated.
 - The segmentation and graph analyses use reproducibility devices fitted on 7,000 rows (single-partition layout, approximate LSH matching) that trade some scale and recall for determinism.
 - The streaming phase is a simulation: customers arrive as CSV files in a folder, not a live event stream, and the query runs on demand rather than as an always-on production job.
 - The prototype has not been deployed in a real banking environment.
